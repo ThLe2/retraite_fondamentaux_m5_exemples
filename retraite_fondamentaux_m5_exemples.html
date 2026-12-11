@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La réversion et les droits dérivés — exemples commentés</title><style>:root{--prune:#8C1E70;--prune-f:#5E1349;--prune-c:#F4E6EE;--gris:#3C3C3C;--trame:#E8DCE5;--fond:#FAF6F8;--accent:#C77BAA}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--gris);background:var(--fond);line-height:1.5;font-size:15px}
+.bandeau{background:var(--prune-f);color:#fff;padding:22px 28px}.bandeau .marque{font-size:13px;letter-spacing:.04em;opacity:.85}
+.bandeau h1{margin:4px 0 2px;font-size:24px}.bandeau .sous{font-size:14px;opacity:.9}
+main{max-width:920px;margin:0 auto;padding:22px 24px 40px;background:#fff;min-height:60vh}
+h2{color:var(--prune-f);font-size:18px;border-bottom:2px solid var(--prune);padding-bottom:4px;margin:26px 0 12px;page-break-after:avoid}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:14px;page-break-inside:avoid}
+th{background:var(--prune-f);color:#fff;text-align:left;padding:7px 9px}td{border:1px solid var(--trame);padding:7px 9px;vertical-align:top}
+tr:nth-child(even) td{background:var(--fond)}
+ul{margin:6px 0 12px;padding-left:22px}li{margin:3px 0}
+.encadre{border-left:5px solid var(--prune);background:var(--prune-c);padding:10px 14px;margin:14px 0;page-break-inside:avoid}
+.encadre b.t{display:block;color:var(--prune-f);margin-bottom:3px}
+.formule{background:var(--prune-f);color:#fff;border-radius:6px;padding:12px 16px;margin:12px 0;font-family:Georgia,serif;font-size:16px;text-align:center}
+.cas{border:1px solid var(--trame);border-radius:6px;padding:12px 16px 6px;margin:16px 0;page-break-inside:avoid}
+.cas h3{margin:0 0 6px;font-size:16px;color:var(--prune-f)}.cas h3 span{display:inline-block;background:var(--prune);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;font-size:13px;margin-right:8px}
+.cas .enonce{font-style:italic;margin:0 0 8px}.cas ol,.cas ul{margin:4px 0 8px}
+.resultat{background:var(--prune-c);border-radius:4px;padding:7px 11px;font-weight:700;color:var(--prune-f);margin:6px 0 10px}
+.comm{font-size:14px;margin:6px 0 10px}.comm b{color:var(--prune-f)}
+.btn{display:inline-block;background:var(--prune);color:#fff;text-decoration:none;padding:8px 14px;border-radius:4px;font-size:14px;margin:4px 0 8px}
+.btn:hover{background:var(--prune-f)}
+.source{font-size:12px;color:#8A7A85;margin-top:22px}
+footer{text-align:center;font-size:11px;color:#8A7A85;padding:14px}
+@media print{.btn{display:none}body{background:#fff}main{padding:0}}
+@page{size:A4;margin:16mm 14mm 18mm}</style></head><body>
+<div class="bandeau"><div class="marque">TMK Performances</div><h1>La réversion et les droits dérivés — exemples commentés</h1><div class="sous">Les fondamentaux de la retraite · Séquence 5</div></div>
+<main>
+<h2>La méthode</h2>
+<table><tr><th></th><th>Régime de base</th><th>AGIRC-ARRCO</th></tr>
+<tr><td>Taux</td><td><span data-x="reversion_base_taux" data-f="p">…</span> de la retraite de base du défunt</td><td><span data-x="reversion_comp_taux" data-f="p">…</span> de la retraite complémentaire du défunt</td></tr>
+<tr><td>Âge</td><td><span data-x="reversion_base_age_min" data-f="n">…</span> ans</td><td><span data-x="reversion_comp_age_min" data-f="n">…</span> ans, ou moins avec 2 enfants à charge ou en cas d'invalidité</td></tr>
+<tr><td>Remariage</td><td>Possible</td><td>Le remariage fait perdre le droit</td></tr>
+<tr><td>Ressources</td><td>Sous plafond (<span data-x="reversion_base_plafond_seul" data-f="e2">…</span> par an pour une personne seule)</td><td>Aucune condition</td></tr></table>
+<div class="cas"><h3><span>1</span>Le droit est ouvert dans les deux régimes</h3><p class="enonce">Madame Boidin, 58 ans, vient de perdre son mari, qui percevait 1 125 € de la Sécurité sociale et 625 € du régime complémentaire. Elle n'est pas remariée et ses ressources sont sous le plafond.</p><ul><li>Réversion de base : <span data-x="reversion_base_taux" data-f="p">…</span> × 1 125 = <span data-x="round(1125*reversion_base_taux,2)" data-f="e2">…</span>/mois.</li><li>Réversion AGIRC-ARRCO : <span data-x="reversion_comp_taux" data-f="p">…</span> × 625 = <span data-x="round(625*reversion_comp_taux,2)" data-f="e2">…</span>/mois.</li></ul><div class="resultat">Total : <span data-x="round(1125*reversion_base_taux,2)+round(625*reversion_comp_taux,2)" data-f="e2">…</span> par mois</div><p class="comm"><b>Commentaire.</b> Les deux régimes s'opposent sur une condition — la Sécurité sociale impose les ressources, l'AGIRC-ARRCO le non-remariage — mais tous deux exigent l'âge minimal.</p></div><div class="cas"><h3><span>2</span>Le droit est refusé : l'âge</h3><p class="enonce">Monsieur Tontini, 49 ans, vient de perdre son épouse (mariés depuis 20 ans), qui percevait 1 328 € de la Sécurité sociale et 325 € du complémentaire. Il pense percevoir 1 075 € car il remplit la condition de ressources. A-t-il raison ?</p><ul><li>Non : il a 49 ans, sous l'âge minimal de <span data-x="reversion_base_age_min" data-f="n">…</span> ans exigé par les deux régimes.</li><li>L'exception de l'AGIRC-ARRCO suppose 2 enfants à charge ou une invalidité : rien ne l'indique ici.</li><li>Les 20 ans de mariage n'ouvrent aucun droit supplémentaire.</li></ul><div class="resultat">Aucune réversion pour le moment : il pourra la demander à <span data-x="reversion_base_age_min" data-f="n">…</span> ans</div><p class="comm"><b>Commentaire.</b> Son montant espéré est d'ailleurs faux : même avec le droit ouvert, ce serait <span data-x="round(1328*reversion_base_taux,2)+round(325*reversion_comp_taux,2)" data-f="e2">…</span>, et non 1 075 €. Mais le vrai motif de refus, c'est l'âge.</p></div><div class="cas"><h3><span>3</span>L'exception « 2 enfants à charge »</h3><p class="enonce">Madame Vasseur, 48 ans, non remariée, a 2 enfants à charge. Son mari percevait 1 000 € de la Sécurité sociale et 400 € du complémentaire.</p><ul><li>Réversion de base : non — elle a moins de <span data-x="reversion_base_age_min" data-f="n">…</span> ans et la base ne prévoit pas d'exception « enfants ».</li><li>Réversion AGIRC-ARRCO : oui — ses 2 enfants à charge lèvent la condition d'âge : <span data-x="reversion_comp_taux" data-f="p">…</span> × 400 = <span data-x="round(400*reversion_comp_taux,2)" data-f="e2">…</span>/mois.</li></ul><div class="resultat">Elle perçoit <span data-x="round(400*reversion_comp_taux,2)" data-f="e2">…</span> par mois ; elle percevra la part de base à <span data-x="reversion_base_age_min" data-f="n">…</span> ans</div><p class="comm"><b>Commentaire.</b> L'exception « 2 enfants à charge » (ou invalidité) ne vaut que pour l'AGIRC-ARRCO, jamais pour la Sécurité sociale.</p></div><div class="encadre"><b class="t">Les orphelins</b>Orphelin de ses deux parents : régime de base <span data-x="orphelin_base_taux" data-f="p">…</span> de la retraite de chaque parent (moins de 21 ans) ; AGIRC-ARRCO <span data-x="orphelin_comp_taux" data-f="p">…</span> des droits de chaque parent.</div>
+<p class="source">Montants et taux calculés à l'ouverture de la page (<span id="src">valeurs embarquées</span>).</p></main>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+<script>
+const SB_URL="https://ibkvyjlglwufxvzxnysa.supabase.co", SB_KEY="sb_publishable_xUfZHSOHf4TnBRRyzU_qJA_TcXIMSKX", P={"pass": 48060, "tns_pass_n1": 47100, "taux_plein_base": 0.5, "decote_point_par_trimestre": 0.00625, "decote_trimestres_max": 20, "age_taux_plein_automatique": 67, "taux_plancher_base": 0.375, "surcote_taux_par_trimestre": 0.0125, "reversion_base_taux": 0.54, "reversion_comp_taux": 0.6, "reversion_base_age_min": 55, "reversion_comp_age_min": 55, "reversion_base_plafond_seul": 25001.6, "reversion_base_plafond_couple": 40002.56, "salaire_reference_point": 20.1877, "valeur_point_agirc_arrco": 1.4587, "coeff_net_vers_brut": 0.77, "per_taux_deduction": 0.1, "per_plancher_coef_pass": 0.1, "per_plafond_coef_pass": 8, "per_tns_taux_1": 0.1, "per_tns_taux_2": 0.15, "per_tns_borne_sup_pass": 8, "per_report_plafond_annees": 5, "per_report_plafond_annees_anterieur": 3, "agirc_arrco_taux_calcul_t1": 0.062, "agirc_arrco_taux_calcul_t2": 0.17, "agirc_arrco_taux_appel": 1.27, "agirc_arrco_t2_plafond_pass": 8, "majoration_enfants_taux": 0.1, "majoration_tierce_personne_taux": 0.4, "orphelin_base_taux": 0.54, "orphelin_comp_taux": 0.5, "majoration_trimestres_maternite": 4, "majoration_trimestres_education": 4, "sam_nb_annees": 25, "duree_ref_2_age_ans": 62, "duree_ref_2_trimestres": 167, "duree_ref_10_trimestres": 172, "duree_ref_13_age_ans": 64};
+let SOURCE='valeurs embarquées';
+const fr=(x,d)=>Number(x).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const F={e0:x=>fr(Math.round(x),0)+' €',e2:x=>fr(x,2)+' €',n:x=>Number(x).toLocaleString('fr-FR',{maximumFractionDigits:4}),
+  n0:x=>fr(Math.round(x),0),n2:x=>fr(x,2),n4:x=>fr(x,4),p:x=>Number(+(x*100).toFixed(4)).toLocaleString('fr-FR',{maximumFractionDigits:3})+' %'};
+const round=(x,d=0)=>Math.round(x*10**d)/10**d, least=Math.min, greatest=Math.max, floor=Math.floor;
+function calculer(){
+  document.querySelectorAll('[data-x]').forEach(el=>{
+    try{const f=new Function(...Object.keys(P),'round','least','greatest','floor','return ('+el.dataset.x+');');
+        const v=f(...Object.values(P),round,least,greatest,floor); el.textContent=(F[el.dataset.f]||F.n)(v);}
+    catch(e){el.textContent='—';}
+  });
+  const s=document.getElementById('src'); if(s) s.textContent=SOURCE;
+}
+async function charger(){
+  calculer();
+  try{
+    const tabs=['parametres_parcours','parametres_prevoyance','parametres_epargne','parametres_tns'];
+    const r=await Promise.all(tabs.map(t=>fetch(SB_URL+'/rest/v1/'+t+'?select=cle,valeur&apikey='+encodeURIComponent(SB_KEY)).then(x=>{if(!x.ok)throw 0;return x.json();})));
+    let n=0; r.flat().forEach(o=>{ if(o.cle in P && o.valeur!==null){P[o.cle]=Number(o.valeur);n++;} });
+    try{const g=await fetch(SB_URL+'/rest/v1/duree_reference?select=id,age_legal,age_legal_ref,trimestres,trimestres_ref&apikey='+encodeURIComponent(SB_KEY)).then(x=>{if(!x.ok)throw 0;return x.json();});
+    const age=t=>{const m=/(\d+)\s*ans(?:[^\d]*(\d+)\s*mois)?/.exec(t||'');return m?[+m[1],+(m[2]||0)]:null;};
+    g.forEach(o=>{const b='duree_ref_'+o.id+'_', a=age(o.age_legal), ar=age(o.age_legal_ref);
+      const v={trimestres:o.trimestres,trimestres_ref:o.trimestres_ref,age_ans:a&&a[0],age_mois:a&&a[1],age_ref_ans:ar&&ar[0],age_ref_mois:ar&&ar[1]};
+      for(const k in v){ if((b+k) in P && v[k]!==null && v[k]!==undefined){P[b+k]=Number(v[k]);n++;} }});}catch(e){}
+    if(n) SOURCE='valeurs en vigueur, lues dans les paramètres du parcours';
+  }catch(e){}
+  calculer();
+}
+charger();
+</script></body></html>
